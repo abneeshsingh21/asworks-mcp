@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "asworks": {
+      "type": "http",
+      "url": "https://asworks.studio/api/mcp"
+    }
+  }
+}

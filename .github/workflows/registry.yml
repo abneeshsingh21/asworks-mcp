@@ -1,0 +1,27 @@
+name: Publish MCP metadata
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  registry:
+    if: github.repository == 'abneeshsingh21/asworks-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Verify client examples and public MCP operations
+        run: node verify.mjs
+      - name: Verify and publish the remote entry
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/$archive" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

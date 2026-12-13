@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abneeshsingh21/asworks",
+  "title": "ASWorks",
+  "description": "Search and compare ASWorks software, verify release checksums and review product information.",
+  "version": "2.0.1",
+  "websiteUrl": "https://asworks.studio/mcp",
+  "repository": {
+    "url": "https://github.com/abneeshsingh21/asworks-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://asworks.studio/api/mcp"
+    }
+  ]
+}

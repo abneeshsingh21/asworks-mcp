@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "asworks": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/asworks-mcp.mjs"
+      ]
+    }
+  }
+}
