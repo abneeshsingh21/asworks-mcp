@@ -30,7 +30,9 @@ Seller write permission can publish eligible listings. Ask for a preview, confir
 
 ## Optional local bridge
 
-**Use [@asworks/mcp 2.0.1 on npm](https://www.npmjs.com/package/@asworks/mcp/v/2.0.1) for local files.** Replace the original standalone download, which could hash files outside the selected folder. The npm build restricts both hashing and uploads to the approved directory. This GitHub release contains setup files only.
+**Use [@asworks/mcp 2.0.1 on npm](https://www.npmjs.com/package/@asworks/mcp/v/2.0.1) for local files.** The [current standalone download](https://asworks.studio/api/mcp/bridge) contains the same executable. Replace any earlier copy, which could hash files outside the selected folder. Both current builds restrict hashing and uploads to the approved directory. This repository contains setup files only.
+
+The SHA-256 of the 2.0.1 standalone file is `d277fc6ae2093a230aeee5142c7543d6b1a67ce7f99a4d626d1eb44241bb91dd`. The [official registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.abneeshsingh21%2Fasworks/versions/latest) includes both the hosted server and npm installation.
 
 Review the [proprietary license](LICENSE) before installing. Use a supported Node.js release (minimum 18) with npm. Configure your stdio client to run `npx --yes @asworks/mcp@2.0.1`. If your client requires an executable path on Windows, point it to your installation of `npx.cmd`. The bridge waits for MCP messages on standard input.
 
