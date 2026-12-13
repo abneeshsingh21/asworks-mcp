@@ -5,6 +5,22 @@ const read = file => readFile(new URL(file, import.meta.url), 'utf8')
 const entry = JSON.parse(await read('server.json'))
 const endpoint = 'https://asworks.studio/api/mcp'
 assert.deepEqual(entry.remotes, [{type:'streamable-http', url:endpoint}])
+assert.equal(entry.packages.length, 1)
+const [pkg] = entry.packages
+assert.equal(pkg.registryType, 'npm')
+assert.equal(pkg.identifier, '@asworks/mcp')
+assert.equal(pkg.transport.type, 'stdio')
+assert(pkg.environmentVariables.some(v => v.name === 'ASWORKS_MCP_TOKEN' && v.isSecret && !v.isRequired))
+assert(pkg.environmentVariables.every(v => !v.isRequired && !v.value && !v.default))
+const manifest = await fetch('https://registry.npmjs.org/@asworks%2fmcp/' + encodeURIComponent(pkg.version), {
+  redirect: 'error', signal: AbortSignal.timeout(30000)
+})
+assert.equal(manifest.status, 200)
+const published = await manifest.json()
+assert.equal(published.mcpName, entry.name)
+assert.equal(published.name, pkg.identifier)
+assert.equal(published.version, pkg.version)
+assert.equal(published.license, 'SEE LICENSE IN LICENSE')
 for (const example of await readdir(new URL('examples/', import.meta.url))) {
   const text = await read('examples/' + example)
   assert(!/asw_mcp_|Bearer |access_token/i.test(text))
@@ -16,7 +32,7 @@ for (const example of await readdir(new URL('examples/', import.meta.url))) {
   const server = (config.servers || config.mcpServers).asworks
   if (example === 'claude-desktop.json') {
     assert.equal(server.command, 'npx')
-    assert.deepEqual(server.args, ['--yes', '@asworks/mcp@2.0.1'])
+    assert.deepEqual(server.args, ['--yes', pkg.identifier + '@' + pkg.version])
   }
   else assert.equal(server.url || server.httpUrl || server.serverUrl, endpoint)
 }

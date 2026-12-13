@@ -3,12 +3,33 @@
   "name": "io.github.abneeshsingh21/asworks",
   "title": "ASWorks",
   "description": "Search and compare ASWorks software, verify release checksums and review product information.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "websiteUrl": "https://asworks.studio/mcp",
   "repository": {
     "url": "https://github.com/abneeshsingh21/asworks-mcp",
     "source": "github"
   },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@asworks/mcp",
+      "version": "2.0.1",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "ASWORKS_UPLOAD_DIR",
+          "description": "Absolute path to a dedicated folder for local hashing and uploads.",
+          "isRequired": false
+        },
+        {
+          "name": "ASWORKS_MCP_TOKEN",
+          "description": "Scoped ASWorks personal token for private tools. Omit for public search.",
+          "isSecret": true,
+          "isRequired": false
+        }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
