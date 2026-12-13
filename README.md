@@ -30,7 +30,9 @@ Seller write permission can publish eligible listings. Ask for a preview, confir
 
 ## Optional local bridge
 
-Review the [proprietary license](LICENSE) before installing. Use a supported Node.js release (minimum 18). Download [asworks-mcp.mjs](https://asworks.studio/api/mcp/bridge) from ASWorks and configure your stdio client to run `node /absolute/path/to/asworks-mcp.mjs`. On Windows use an absolute path such as `C:/Tools/asworks-mcp.mjs`.
+**Use the hosted connection for now.** The original standalone download restricts uploads to the selected folder, but local hashing can inspect other readable files. If you installed that version, disconnect it or isolate it from unrelated files. The revised build is pending distribution. This GitHub release contains setup files only.
+
+Review the [proprietary license](LICENSE) before installing a revised bridge. Use a supported Node.js release (minimum 18). Configure your stdio client to run `node /absolute/path/to/asworks-mcp.mjs`. On Windows use an absolute path such as `C:/Tools/asworks-mcp.mjs`.
 
 Run the bridge with limited filesystem access in an isolated workspace. Set `ASWORKS_UPLOAD_DIR` to a dedicated artifacts folder. For private actions, supply a scoped personal token as `ASWORKS_MCP_TOKEN` through the client's secret store. Never paste it into chat or commit it. Use `hash_local_artifact` to inspect an approved file and `upload_local_artifact` with the product slug to obtain an upload ID. Review before submission.
 
