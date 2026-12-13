@@ -14,7 +14,10 @@ for (const example of await readdir(new URL('examples/', import.meta.url))) {
   }
   const config = JSON.parse(text)
   const server = (config.servers || config.mcpServers).asworks
-  if (example === 'claude-desktop.json') assert.equal(server.command, 'node')
+  if (example === 'claude-desktop.json') {
+    assert.equal(server.command, 'npx')
+    assert.deepEqual(server.args, ['--yes', '@asworks/mcp@2.0.1'])
+  }
   else assert.equal(server.url || server.httpUrl || server.serverUrl, endpoint)
 }
 async function call(method, params, id) {

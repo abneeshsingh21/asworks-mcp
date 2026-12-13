@@ -14,7 +14,7 @@ Choose **Streamable HTTP** and enter `https://asworks.studio/api/mcp`. Try askin
 | VS Code | Merge [mcp.json](examples/vscode.json) into your MCP configuration. |
 | Cursor, Windsurf, Antigravity | Use the example for [Cursor](examples/cursor.json), [Windsurf](examples/windsurf.json) or [Antigravity](examples/antigravity.json). |
 | ChatGPT or Claude | Where custom remote connections are enabled, add the URL in the connector settings. Directory listings and availability vary by client. |
-| Claude Desktop with local files | Follow the bridge steps below and replace the path in [this example](examples/claude-desktop.json). |
+| Claude Desktop with local files | Follow the bridge steps below and merge [this example](examples/claude-desktop.json) into your configuration. |
 
 Keep existing server entries. Reload your client and check for these public tools.
 
@@ -30,9 +30,9 @@ Seller write permission can publish eligible listings. Ask for a preview, confir
 
 ## Optional local bridge
 
-**Use the hosted connection for now.** The original standalone download restricts uploads to the selected folder, but local hashing can inspect other readable files. If you installed that version, disconnect it or isolate it from unrelated files. The revised build is pending distribution. This GitHub release contains setup files only.
+**Use [@asworks/mcp 2.0.1 on npm](https://www.npmjs.com/package/@asworks/mcp/v/2.0.1) for local files.** Replace the original standalone download, which could hash files outside the selected folder. The npm build restricts both hashing and uploads to the approved directory. This GitHub release contains setup files only.
 
-Review the [proprietary license](LICENSE) before installing a revised bridge. Use a supported Node.js release (minimum 18). Configure your stdio client to run `node /absolute/path/to/asworks-mcp.mjs`. On Windows use an absolute path such as `C:/Tools/asworks-mcp.mjs`.
+Review the [proprietary license](LICENSE) before installing. Use a supported Node.js release (minimum 18) with npm. Configure your stdio client to run `npx --yes @asworks/mcp@2.0.1`. If your client requires an executable path on Windows, point it to your installation of `npx.cmd`. The bridge waits for MCP messages on standard input.
 
 Run the bridge with limited filesystem access in an isolated workspace. Set `ASWORKS_UPLOAD_DIR` to a dedicated artifacts folder. For private actions, supply a scoped personal token as `ASWORKS_MCP_TOKEN` through the client's secret store. Never paste it into chat or commit it. Use `hash_local_artifact` to inspect an approved file and `upload_local_artifact` with the product slug to obtain an upload ID. Review before submission.
 
